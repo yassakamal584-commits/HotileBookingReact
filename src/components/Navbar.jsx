@@ -1,7 +1,7 @@
 import React from 'react';
 import logo from "../assets/logo.png";
 import { useClerk, useUser, UserButton } from '@clerk/react';
-import { useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { FaBook } from "react-icons/fa";
 
 const Navbar = () => {
@@ -15,22 +15,24 @@ const Navbar = () => {
     const { openSignIn } = useClerk();
     const { isSignedIn } = useUser();
     const navigate = useNavigate();
+    const location = useLocation();
 
     const [isScrolled, setIsScrolled] = React.useState(false);
     const [isMenuOpen, setIsMenuOpen] = React.useState(false);
 
     React.useEffect(() => {
         const handleScroll = () => {
-            if(location.pathname==="/"){
-                            setIsScrolled(window.scrollY > 10);
-
-            }else{
-                    setIsScrolled(true)
+            if (location.pathname === "/") {
+                setIsScrolled(window.scrollY > 10);
+            } else {
+                setIsScrolled(true);
             }
         };
+
+        handleScroll();
         window.addEventListener("scroll", handleScroll);
         return () => window.removeEventListener("scroll", handleScroll);
-    }, []);
+    }, [location.pathname]);
 
     return (
         <nav
@@ -41,16 +43,16 @@ const Navbar = () => {
             }`}
         >
             {/* Logo */}
-            <a href="/">
+            <Link to="/">
                 <img src={logo} alt="Logo" className="w-36 h-36 object-contain" />
-            </a>
+            </Link>
 
             {/* Desktop Nav */}
             <div className="hidden md:flex items-center gap-4 lg:gap-8">
                 {navLinks.map((link, i) => (
-                    <a
+                    <Link
                         key={i}
-                        href={link.path}
+                        to={link.path}
                         className={`group flex flex-col gap-0.5 ${
                             isScrolled ? "text-gray-700" : "text-white"
                         }`}
@@ -61,7 +63,7 @@ const Navbar = () => {
                                 isScrolled ? "bg-gray-700" : "bg-white"
                             } h-0.5 w-0 group-hover:w-full transition-all duration-300`}
                         />
-                    </a>
+                    </Link>
                 ))}
 
                 {/* يظهر فقط عند تسجيل الدخول */}
@@ -156,13 +158,13 @@ const Navbar = () => {
                 </button>
 
                 {navLinks.map((link, i) => (
-                    <a
+                    <Link
                         key={i}
-                        href={link.path}
+                        to={link.path}
                         onClick={() => setIsMenuOpen(false)}
                     >
                         {link.name}
-                    </a>
+                    </Link>
                 ))}
 
                 {/* يظهر فقط عند تسجيل الدخول */}
@@ -186,7 +188,7 @@ const Navbar = () => {
                                 labelIcon={<FaBook />}
                                 onClick={() => {
                                     setIsMenuOpen(false);
-                                    navigate("/my-booking");
+                                    navigate("/my-bookings");
                                 }}
                             />
                         </UserButton.MenuItems>
