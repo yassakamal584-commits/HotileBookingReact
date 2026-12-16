@@ -1,0 +1,68 @@
+import allrooms_1 from "./assets/allrooms_1.jpg";
+import allrooms_2 from "./assets/allrooms_2.jpg";
+import allrooms_3 from "./assets/allrooms_3.jpg";
+import allrooms_4 from "./assets/allrooms_4.jpg";
+ const roomsData = [
+    {
+      _id: "a1f64c7197bc1234abcd9012",
+      hotel: "Nile Horizon Hotel",
+      address: "720 Fifth Avenue, New York, NY 10019",
+      city: "USA",
+      rating: 3,
+      roomType: "King Suite",
+      pricePerNight: 450,
+      amenities: ["Balcony", "Sea View", "High-Speed WiFi"],
+      image: allrooms_1,
+      isAvailable: true,
+      createdAt: "2025-04-12T09:15:00.000Z",
+      updatedAt: "2025-04-12T09:15:00.000Z",
+      __v: 0,
+    },
+    {
+      _id: "b2e75d8208cd2345bcde0123",
+      hotel: "Red Sea Breeze Resort",
+      address: "2145 Corniche El Nile, Garden City, Cairo",
+      roomType: "Deluxe Twin Room",
+      city: "Egypt",
+      rating: 5,
+      pricePerNight: 280,
+      amenities: ["City View", "Air Conditioning", "Mini Bar"],
+      image: allrooms_2,
+      isAvailable: true,
+      createdAt: "2025-04-12T10:30:00.000Z",
+      updatedAt: "2025-04-12T10:30:00.000Z",
+      __v: 0,
+    },
+    {
+      _id: "c3f86e9319de3456cdef1234",
+      hotel: "Alexandria Royal Palace",
+      city: "Qatar",
+      rating: 4,
+      address: "Al Corniche Street, Doha",
+      roomType: "Executive Ocean Room",
+      pricePerNight: 360,
+      amenities: ["Ocean View", "Private Terrace", "Smart TV"],
+      image: allrooms_3,
+      isAvailable: false,
+      createdAt: "2025-04-13T08:00:00.000Z",
+      updatedAt: "2025-04-13T08:00:00.000Z",
+      __v: 0,
+    },
+    {
+      _id: "d4g97f0420ef4567defg2345",
+      hotel: "Luxor Oasis Grand Hotel",
+      roomType: "Family Penthouse",
+      city: "Oman",
+      address: "Al Mouj Street, Seeb, Muscat",
+      rating: 3,
+      pricePerNight: 620,
+      amenities: ["Panoramic View", "Living Room", "Jacuzzi", "Free Breakfast"],
+      image: allrooms_4,
+      isAvailable: true,
+      createdAt: "2025-04-14T14:20:00.000Z",
+      updatedAt: "2025-04-14T14:20:00.000Z",
+      __v: 0,
+    },
+  ];
+
+  export default roomsData;

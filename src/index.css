@@ -1,0 +1,29 @@
+  @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap'); 
+  @import "tailwindcss";
+
+* {
+  font-family: 'Outfit', sans-serif;
+}
+
+button{
+  background-color: #e89755;
+  padding: 8px;
+  border-radius: 17px;
+  color: white;
+  width: 160px;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+button:hover{
+  background-color: #d68644;
+}
+
+.cl-internal-qt25v6{
+  width: 100% !important;
+}
+
+.main-text{
+  color: #e89755;
+}
